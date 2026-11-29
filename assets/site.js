@@ -46,8 +46,11 @@
   /* ---------- Çerez onayı + Google İzin Modu ----------
      GTM_ID: Yayına girdikten sonra Google Tag Manager kapsayıcı kimliğini yazın (ör. "GTM-ABC1234").
      Boş kaldığı sürece hiçbir izleme kodu yüklenmez. GTM, yalnızca ziyaretçi analitik ya da
-     pazarlama çerezlerine onay verirse yüklenir. */
+     pazarlama çerezlerine onay verirse yüklenir.
+     GA4_ID: Tag Manager kullanmadan doğrudan Google Analytics 4 bağlamak için ölçüm kimliği
+     (ör. "G-ABC123XYZ"). GTM içinde GA4 etiketi kuracaksanız bunu boş bırakın, iki kez sayılmasın. */
   var GTM_ID = "";
+  var GA4_ID = "G-P47Y4NZ336";
   var CONSENT_KEY = "giona-consent", CONSENT_DAYS = 365;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -60,7 +63,7 @@
     } catch (e) {}
     return null;
   }
-  var gtmLoaded = false;
+  var gtmLoaded = false, ga4Loaded = false;
   function applyConsent(c) {
     gtag("consent", "update", {
       analytics_storage: c.analytics ? "granted" : "denied",
@@ -74,6 +77,14 @@
       var s = document.createElement("script"); s.async = true;
       s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
       document.head.appendChild(s);
+    }
+    if (GA4_ID && !ga4Loaded && c.analytics) {
+      ga4Loaded = true;
+      var g = document.createElement("script"); g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+      document.head.appendChild(g);
+      gtag("js", new Date());
+      gtag("config", GA4_ID);
     }
     document.dispatchEvent(new CustomEvent("giona:consent", { detail: c }));
   }

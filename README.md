@@ -18,6 +18,7 @@ Dijital pazarlama ve nöropazarlama ajansı Giona Digital'in statik web sitesi. 
 ## Yayından önce / sonra doldurulacak ayarlar
 
 - **Formlar:** `index.html` ve `arastirmaya-katil.html` içindeki formların `data-endpoint=""` özelliğine form servisinin adresini yazın (ör. Formspree). Boşken form gönderim yapmaz, ziyaretçiye e-posta adresini gösterir.
+- **Google Analytics 4:** `assets/site.js` içinde `GA4_ID = "G-P47Y4NZ336"` tanımlı; yalnızca analitik çerez onayıyla yüklenir.
 - **Google Tag Manager:** Yayından sonra `assets/site.js` içindeki `GTM_ID = ""` satırına kapsayıcı kimliğini yazın (ör. `GTM-ABC1234`). GTM yalnızca ziyaretçi çerezlere onay verirse yüklenir (Google İzin Modu v2).
 - **Alan adı:** `robots.txt` ve `sitemap.xml` `https://gionadigital.com` için hazırlandı.
 

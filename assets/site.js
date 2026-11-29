@@ -49,7 +49,7 @@
      pazarlama çerezlerine onay verirse yüklenir.
      GA4_ID: Tag Manager kullanmadan doğrudan Google Analytics 4 bağlamak için ölçüm kimliği
      (ör. "G-ABC123XYZ"). GTM içinde GA4 etiketi kuracaksanız bunu boş bırakın, iki kez sayılmasın. */
-  var GTM_ID = "";
+  var GTM_ID = "GTM-N33Z6B3T";
   var GA4_ID = "G-P47Y4NZ336";
   var CONSENT_KEY = "giona-consent", CONSENT_DAYS = 365;
   window.dataLayer = window.dataLayer || [];

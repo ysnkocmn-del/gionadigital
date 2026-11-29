@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giona Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Giona Digital: dijital pazarlamayı nöropazarlama ile birleştiren ajans. Göz izleme, EEG ve performans pazarlamasıyla kararın verildiği ana tasarlanmış kampanyalar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Giona Digital ana sayfa">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M6 22 H13 L16 14 L20 29 L24 9 L27 22 H34" fill="none" stroke="var(--cobalt)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span>Giona Digital<small>NÖRO + DİJİTAL</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#norolab">NöroLab</a></li>
+      <li><a href="noropazarlama.html">Nöropazarlama Rehberi</a></li>
+      <li><a href="arastirmaya-katil.html">Araştırmaya Katıl</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Açık / koyu tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="btn btn-primary" href="#iletisim">Analiz talep et</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Dijital pazarlama × Nöropazarlama</span>
+      <h1>İlk izlenim <span class="hl">50 milisaniyede</span> <span class="thin">oluşur.</span> Reklamınız hazır mı?</h1>
+      <p class="hero-lede">Giona Digital, <strong>performans pazarlamasını</strong> göz izleme, EEG ve davranış bilimiyle birleştirir. Tıklamayı ölçmekle kalmıyoruz; tıklamadan önce beyinde ne olduğunu ölçüp kampanyanızı ona göre kuruyoruz.</p>
+      <p class="disclaimer">Kaynak: Lindgaard ve ark. (2006), web sayfalarına dair görsel ilk izlenimin 50 ms içinde oluştuğunu gösteren çalışma. <a href="noropazarlama.html#kaynaklar">Rehberde oku</a></p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#iletisim">Ücretsiz nöro-ön analiz
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#laboratuvar">Dikkat testini dene</a>
+      </div>
+      <div class="hero-disciplines">
+        <span><b>01</b> Göz izleme</span>
+        <span><b>02</b> EEG</span>
+        <span><b>03</b> Yüz ifadesi kodlama</span>
+        <span><b>04</b> Performans reklamı</span>
+        <span><b>05</b> SEO &amp; GEO</span>
+      </div>
+    </div>
+
+    <div class="monitor" aria-label="Canlı EEG simülasyonu">
+      <div class="monitor-bar mono">
+        <span class="rec"><i class="rec-dot"></i> CANLI SİMÜLASYON · 6 KANAL</span>
+        <span>256 Hz · ±50 µV</span>
+      </div>
+      <div class="monitor-canvas"><canvas id="eeg" aria-hidden="true"></canvas></div>
+      <div class="readouts">
+        <div class="readout">
+          <span class="label">Dikkat</span>
+          <span class="value" id="rAtt">0,62</span>
+          <span class="meter"><i id="mAtt" style="width:62%"></i></span>
+        </div>
+        <div class="readout">
+          <span class="label">Duygusal değerlik</span>
+          <span class="value" id="rVal">+0,18</span>
+          <span class="meter"><i id="mVal" style="width:59%"></i></span>
+        </div>
+        <div class="readout">
+          <span class="label">Bilişsel yük</span>
+          <span class="value" id="rLoad">Düşük</span>
+          <span class="meter"><i id="mLoad" style="width:30%"></i></span>
+        </div>
+      </div>
+      <div class="monitor-foot mono">
+        <span>Uyaran: reklam görseli</span>
+        <button class="stim-btn" id="stimBtn" type="button">Uyaran göster → P300 tepkisi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO DISCIPLINES -->
+<section class="duo">
+  <div class="wrap duo-grid">
+    <div class="duo-col">
+      <span class="eyebrow">Dijital pazarlama</span>
+      <h3>Ne oldu?</h3>
+      <p>Tıklama, dönüşüm, sepet terk oranı, ROAS. Dijital pazarlama davranışın izini sürer ve bütçeyi en iyi çalışan kanala taşır.</p>
+    </div>
+    <div class="duo-mid"><div class="plus">BİRLİKTE<br>DAHA NET</div></div>
+    <div class="duo-col">
+      <span class="eyebrow">Nöropazarlama</span>
+      <h3>Neden oldu?</h3>
+      <p>Gözün ilk nereye gittiği, hangi karede duygunun yükseldiği, hangi fiyatın beyinde "pahalı" alarmı çaldığı. Nöropazarlama davranışın sebebini ölçer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="hizmetler">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Hizmetler</span>
+      <h2>Bir tarafta veri, diğer tarafta beyin. Ortada sizin büyümeniz.</h2>
+      <p>Her proje iki ekibin ortak masasında başlar. Dijital kanallarda ne işe yaradığını, laboratuvarda neden işe yaradığını görürüz.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-col">
+        <div class="svc-col-head"><h3>Dijital Pazarlama</h3><span class="mono">06 hizmet</span></div>
+        <ul class="svc-list">
+          <li class="svc"><h4>Performans reklamcılığı <span class="tag">Google · Meta · TikTok</span></h4><p>Hedef kitle kurgusu, kreatif rotasyonu ve teklif stratejisi. Bütçeyi ROAS'a göre her hafta yeniden dağıtırız.</p></li>
+          <li class="svc"><h4>SEO &amp; GEO <span class="tag new">2026</span></h4><p>Klasik arama sıralamasının yanında ChatGPT, Gemini ve Google AI Overviews gibi yapay zekâ yanıtlarında markanızın kaynak olarak gösterilmesi için içerik ve yapılandırılmış veri.</p></li>
+          <li class="svc"><h4>Sosyal medya &amp; içerik</h4><p>Kısa video, karusel ve topluluk yönetimi. İçerik takvimi, kreatif testlerden gelen dikkat verisiyle şekillenir.</p></li>
+          <li class="svc"><h4>Dönüşüm optimizasyonu (CRO)</h4><p>Açılış sayfası, ödeme adımları ve form tasarımı için A/B testleri. Her test bir hipotezle başlar, istatistiksel anlamlılıkla biter.</p></li>
+          <li class="svc"><h4>Analitik &amp; ölçümleme <span class="tag">GA4 · Server-side</span></h4><p>GA4, sunucu taraflı etiketleme ve çerezsiz ölçüm. Kanal katkısını pazarlama karması modelleriyle (MMM) hesaplarız.</p></li>
+          <li class="svc"><h4>CRM &amp; e-posta otomasyonu</h4><p>Segment bazlı akışlar, terk edilmiş sepet senaryoları ve yaşam boyu değeri artıran sadakat kurguları.</p></li>
+        </ul>
+      </div>
+      <div class="svc-col">
+        <div class="svc-col-head"><h3>Nöropazarlama</h3><span class="mono">06 hizmet</span></div>
+        <ul class="svc-list">
+          <li class="svc"><h4>Göz izleme (eye-tracking) <span class="tag">Web · Raf · Video</span></h4><p>Reklam, ambalaj ve web sayfalarında ilk bakış noktası, bakış sırası ve gözden kaçan alanların ısı haritası.</p></li>
+          <li class="svc"><h4>EEG ile duygusal tepki ölçümü</h4><p>Video reklamın saniye saniye dikkat, duygusal değerlik ve hafızaya kodlanma eğrisi. Kurgunun hangi karede kopardığını gösterir.</p></li>
+          <li class="svc"><h4>Yüz ifadesi kodlama &amp; GSR</h4><p>Mikro ifadeler ve deri iletkenliği ile içeriğin uyandırdığı heyecanı anket yanlılığı olmadan ölçeriz.</p></li>
+          <li class="svc"><h4>Örtük ilişki testi (IAT)</h4><p>Tüketicinin söylemediği ama hissettiği marka çağrışımları. Konumlandırma ve yeniden markalaşma kararları için.</p></li>
+          <li class="svc"><h4>Fiyat psikolojisi &amp; paket tasarımı</h4><p>Çapalama, tuzak seçenek ve fiyat sunumu testleri. Aynı ürün, daha az "kayıp" algısı.</p></li>
+          <li class="svc"><h4>Yapay zekâ ile dikkat tahmini <span class="tag new">Hızlı</span></h4><p>Laboratuvar öncesi ön eleme: binlerce bakış verisiyle eğitilmiş modellerle kreatiflerin dikkat haritasını dakikalar içinde çıkarırız.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTENTION LAB -->
+<section class="section lab" id="laboratuvar">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Dikkat laboratuvarı</span>
+      <h2>Aynı reklam, iki farklı tasarım.</h2>
+      <p>Aşağıdaki hayali bir kahve markası için hazırlanmış temsili bir reklam. İki versiyonu karşılaştırın, göz izleme raporlarında kullandığımız ısı haritası görünümünü açıp kapatın ya da imleçle kendi bakış haritanızı çizin.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="seg" role="group" aria-label="Reklam versiyonu">
+          <button type="button" id="vA" aria-pressed="true">A · Mevcut reklam</button>
+          <button type="button" id="vB" aria-pressed="false">B · Nöro-optimize</button>
+        </div>
+        <ul class="findings" id="findings">
+          <li>Buton, arka plana yakın bir renkte ve küçük; sayfanın en altında kalıyor.</li>
+          <li>Fiyat, ürünün görselinden uzakta duruyor.</li>
+          <li>Başlık dar bir alana sıkışmış, okuma yolu kısa kesiliyor.</li>
+        </ul>
+        <div class="lab-row">
+          <button class="chip-btn" type="button" id="heatBtn" aria-pressed="true">Isı haritası</button>
+          <button class="chip-btn" type="button" id="gazeBtn" aria-pressed="false">Kendi bakışımı çiz</button>
+          <button class="chip-btn" type="button" id="clearBtn">Temizle</button>
+        </div>
+        <p class="disclaimer">TEMSİLİ GÖRSEL · Reklam ve ısı haritası, raporlarımızın görünümünü tanıtmak için hazırlanmıştır; gerçek bir ölçüm sonucu değildir.</p>
+      </div>
+
+      <div class="ad-stage">
+        <div class="ad v-a" id="ad">
+          <div class="ad-logo">Kıvılcım Kahve</div>
+          <div class="ad-head">Sabahın ilk kıvılcımı.</div>
+          <div class="ad-sub">Etiyopya Yirgacheffe, taze kavrum. Narenciye ve yasemin notaları.</div>
+          <svg class="ad-cup" viewBox="0 0 200 200" aria-hidden="true">
+            <ellipse cx="100" cy="178" rx="78" ry="12" fill="#E2CCAE"/>
+            <path d="M40 70 H150 L140 160 Q138 172 126 172 H64 Q52 172 50 160 Z" fill="#2A1A10"/>
+            <path d="M150 88 Q182 88 180 116 Q178 142 146 140" fill="none" stroke="#2A1A10" stroke-width="12"/>
+            <ellipse cx="95" cy="70" rx="55" ry="10" fill="#6B3E22"/>
+            <path d="M80 50 Q70 36 82 24 Q92 14 84 2" fill="none" stroke="#C9A98A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 52 Q94 38 106 26 Q116 16 108 4" fill="none" stroke="#C9A98A" stroke-width="4" stroke-linecap="round"/>
+            <rect x="72" y="104" width="46" height="30" rx="4" fill="#C8341C"/>
+            <text x="95" y="124" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#FFF6EC">KK</text>
+          </svg>
+          <div class="ad-price">₺289<small>250 g · çekirdek</small></div>
+          <div class="ad-cta">Sipariş ver</div>
+          <canvas class="heat" id="heat" aria-hidden="true"></canvas>
+          <div class="gaze-hint" id="gazeHint" hidden>İmleci reklamda gezdirin</div>
+        </div>
+        <div class="ad-caption mono">
+          <span>Temsili ısı haritası</span>
+          <span class="legend">az <i></i> çok</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section" id="yontem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Yöntem</span>
+      <h2>Hipotezden kampanyaya beş adım.</h2>
+      <p>Her adımın sonunda elinizde somut bir çıktı olur. Bir sonraki adıma onu görmeden geçmeyiz.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="n">ADIM 01</span><h3>Keşif &amp; veri denetimi</h3><p>Hesaplarınızı, analitik kurulumunuzu ve rakip kreatiflerini inceleriz.</p><span class="out">Çıktı: Dijital sağlık raporu</span></li>
+      <li class="step"><span class="n">ADIM 02</span><h3>Nöro-ölçüm</h3><p>Hedef kitleden katılımcılarla göz izleme, EEG ve örtük testler yaparız.</p><span class="out">Çıktı: Dikkat ve duygu haritaları</span></li>
+      <li class="step"><span class="n">ADIM 03</span><h3>İçgörü &amp; strateji</h3><p>İki veri setini birleştirip neyin, neden çalıştığını tek bir stratejiye dökeriz.</p><span class="out">Çıktı: Kreatif ve kanal brifi</span></li>
+      <li class="step"><span class="n">ADIM 04</span><h3>Kampanya</h3><p>Optimize kreatiflerle reklamları yayına alır, haftalık testlerle iyileştiririz.</p><span class="out">Çıktı: Canlı kampanyalar</span></li>
+      <li class="step"><span class="n">ADIM 05</span><h3>Ölçüm &amp; öğrenme</h3><p>Sonuçları ilk hipotezle karşılaştırır, bir sonraki döngünün sorusunu belirleriz.</p><span class="out">Çıktı: Aylık etki raporu</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- NÖROLAB -->
+<section class="section norolab" id="norolab">
+  <div class="wrap">
+    <div class="lab-head">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">NöroLab</span>
+        <h2>Ölçümün yapıldığı yer.</h2>
+        <p>Ses yalıtımlı, ışığı kontrol edilen test odamızda beyin, göz ve beden sinyallerini aynı anda kaydediyoruz. Tüm cihazlar tek bir zaman çizelgesine bağlı; reklamın hangi karesinde ne olduğunu milisaniye düzeyinde eşleştiriyoruz.</p>
+      </div>
+      <figure class="sync" aria-label="Eş zamanlı kayıt örneği: bir reklam karesinde göz, EEG, deri iletkenliği ve yüz ifadesi sinyalleri aynı anda yükseliyor">
+        <svg viewBox="0 0 420 220" role="img" aria-hidden="true">
+          <g class="sync-grid">
+            <line x1="70" y1="10" x2="70" y2="196"/><line x1="160" y1="10" x2="160" y2="196"/><line x1="250" y1="10" x2="250" y2="196"/><line x1="340" y1="10" x2="340" y2="196"/>
+          </g>
+          <rect class="sync-stim" x="196" y="10" width="44" height="186" rx="4"/>
+          <g class="sync-labels">
+            <text x="0" y="38">GÖZ</text><text x="0" y="84">EEG</text><text x="0" y="130">GSR</text><text x="0" y="176">YÜZ</text>
+          </g>
+          <path class="sync-line" d="M70 40 L120 40 L124 26 L150 26 L154 44 L196 44 L200 22 L236 22 L240 40 L300 40 L304 30 L340 30 L410 30"/>
+          <path class="sync-line accent" d="M70 82 Q82 74 94 84 T118 82 T142 84 T166 80 T190 84 Q204 50 214 92 Q222 104 232 82 T256 84 T280 80 T304 84 T328 82 T352 84 T376 80 T410 82"/>
+          <path class="sync-line" d="M70 134 C120 134 150 133 200 132 C214 131 222 110 240 112 C270 114 300 124 410 128"/>
+          <path class="sync-line" d="M70 178 L196 178 L206 160 L236 160 L246 178 L410 178"/>
+          <text class="sync-cap" x="218" y="214" text-anchor="middle">uyaran · 2,4 sn</text>
+          <text class="sync-cap" x="70" y="214" text-anchor="middle">0</text>
+          <text class="sync-cap" x="340" y="214" text-anchor="middle">4 sn</text>
+        </svg>
+        <figcaption class="mono">Tek uyaran, dört sinyal, ortak zaman ekseni</figcaption>
+      </figure>
+    </div>
+
+    <div class="equip-grid">
+      <article class="equip">
+        <span class="mono equip-k">BEYİN</span>
+        <h3>EEG başlığı</h3>
+        <p>Dikkat, duygusal yaklaşma-kaçınma ve hafızaya kodlanmayı saniye saniye ölçer.</p>
+      </article>
+      <article class="equip">
+        <span class="mono equip-k">GÖZ</span>
+        <h3>Ekran tabanlı göz izleyici</h3>
+        <p>İlk bakış noktası, bakış sırası, sabitlenme süresi ve gözbebeği çapı (bilişsel yük).</p>
+      </article>
+      <article class="equip">
+        <span class="mono equip-k">GÖZ · SAHA</span>
+        <h3>Göz izleme gözlüğü</h3>
+        <p>Raf, mağaza ve ambalaj testleri için gerçek ortamda, serbest hareketle bakış kaydı.</p>
+      </article>
+      <article class="equip">
+        <span class="mono equip-k">BEDEN</span>
+        <h3>GSR &amp; PPG sensörü</h3>
+        <p>Deri iletkenliği ve kalp atış değişkenliğiyle heyecan ve stres düzeyini izler.</p>
+      </article>
+      <article class="equip">
+        <span class="mono equip-k">YÜZ</span>
+        <h3>Yüz ifadesi kodlama</h3>
+        <p>Mikro ifadelerden temel duyguları ve olumlu-olumsuz tepkiyi otomatik çıkarır.</p>
+      </article>
+      <article class="equip">
+        <span class="mono equip-k">ONLINE</span>
+        <h3>Uzaktan test platformu</h3>
+        <p>Webcam ile göz izleme, örtük çağrışım testi (IAT) ve anket; Türkiye'nin her yerinden katılım.</p>
+      </article>
+    </div>
+
+    <div class="join-band">
+      <div>
+        <h3>Bir sonraki araştırmamıza katılın.</h3>
+        <p>45–60 dakikalık oturumlara 18 yaş üstü gönüllüler arıyoruz. Ölçümler acısız ve tamamen dışarıdan yapılır.</p>
+      </div>
+      <a class="btn btn-primary" href="arastirmaya-katil.html">Katılımcı ol
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BIASES -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Beynin kısayolları</span>
+      <h2>Kararları çoğu zaman bilinçaltı verir.</h2>
+      <p>Beyin enerji tasarrufu için kısayollar kullanır. Bu kısayolları tanıyan bir kampanya, müşterinin işini kolaylaştırır.</p>
+    </div>
+    <div class="bias-grid">
+      <article class="bias">
+        <span class="region">Amigdala · İnsula</span>
+        <h3>Kayıp kaçınma</h3>
+        <p>Bir şeyi kaybetmenin acısı, aynı şeyi kazanmanın sevincinden yaklaşık iki kat güçlü hissedilir.</p>
+        <p class="use"><b>Uygulama</b>"İndirim kazanın" yerine "₺120'lik avantajı kaçırmayın" mesajı test edilir.</p>
+      </article>
+      <article class="bias">
+        <span class="region">Prefrontal korteks</span>
+        <h3>Çapalama</h3>
+        <p>İlk görülen sayı, sonraki tüm değerlendirmeler için referans noktası olur.</p>
+        <p class="use"><b>Uygulama</b>Fiyat tablosunda en kapsamlı paket önce gösterilir, orta paket makul görünür.</p>
+      </article>
+      <article class="bias">
+        <span class="region">Ventral striatum</span>
+        <h3>Sosyal kanıt</h3>
+        <p>Belirsizlik anında beyin, başkalarının seçimini güvenli bir sinyal olarak kullanır.</p>
+        <p class="use"><b>Uygulama</b>Ürün sayfasında yorum sayısı ve "bu hafta 1.240 kişi aldı" bilgisi CTA'nın yanına taşınır.</p>
+      </article>
+      <article class="bias">
+        <span class="region">Dorsolateral PFC</span>
+        <h3>Seçim yükü</h3>
+        <p>Seçenek arttıkça bilişsel yük artar ve karar ertelenir.</p>
+        <p class="use"><b>Uygulama</b>12 ürünlük vitrin, öne çıkan 3 seçeneğe ve bir "karşılaştır" bağlantısına indirilir.</p>
+      </article>
+      <article class="bias">
+        <span class="region">Hipokampus</span>
+        <h3>Zirve-son kuralı</h3>
+        <p>Deneyim en yoğun anı ve bitişiyle hatırlanır, ortası büyük ölçüde unutulur.</p>
+        <p class="use"><b>Uygulama</b>Video reklamın son 3 saniyesi ve sipariş sonrası teşekkür ekranı yeniden tasarlanır.</p>
+      </article>
+      <article class="bias">
+        <span class="region">Görsel korteks</span>
+        <h3>Bakış yönü</h3>
+        <p>Bir yüzün baktığı yöne izleyicinin gözü de kayar.</p>
+        <p class="use"><b>Uygulama</b>Modelin bakışı ürüne ve butona yönlendirilir; göz izleme ile doğrulanır.</p>
+      </article>
+    </div>
+    <a class="guide-teaser" href="noropazarlama.html">
+      <span class="mono">REHBER · 12 DK OKUMA</span>
+      <span class="gt-title">Nöropazarlama nedir, nasıl ölçülür, gerçekten işe yarar mı? Kaynaklarıyla birlikte okuyun.</span>
+      <span class="gt-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section class="section" id="etik">
+  <div class="wrap ethics-grid">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="eyebrow">Nöroetik</span>
+      <h2>Beyni anlamak, onu kandırmak değildir.</h2>
+      <p>Nöropazarlamayı müşterinin kararını kolaylaştırmak için kullanırız. Sınırlarımızı her projenin başında yazılı olarak paylaşırız.</p>
+    </div>
+    <ul class="ethics-list">
+      <li><span class="k">AYDINLATILMIŞ ONAY</span><p>Her katılımcı neyin, neden ölçüldüğünü bilir ve <b>istediği an çalışmadan çıkabilir.</b></p></li>
+      <li><span class="k">KVKK &amp; GDPR</span><p>Biyometrik veriler <b>anonimleştirilir</b>, yalnızca proje süresince ve şifreli ortamda saklanır.</p></li>
+      <li><span class="k">MANİPÜLASYON YOK</span><p>Karanlık desenler (dark patterns), sahte aciliyet ve yanıltıcı kıtlık mesajları <b>kullanmayız.</b></p></li>
+      <li><span class="k">HASSAS GRUPLAR</span><p>Çocuklara ve kırılgan gruplara yönelik çalışmalarda <b>ek etik kurul onayı</b> isteriz.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="sss" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Sık sorulan sorular</span>
+      <h2>Merak edilenler</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Nöropazarlama sadece büyük markalar için mi?</summary>
+        <p>Hayır. Yapay zekâ destekli dikkat tahmini ve küçük örneklemli göz izleme testleri, KOBİ bütçelerine uygun paketlerle sunulur. Laboratuvar çalışması gerekip gerekmediğine ön analizde birlikte karar veririz.</p>
+      </details>
+      <details>
+        <summary>Bir göz izleme testi ne kadar sürer?</summary>
+        <p>Kreatif hazır olduğunda katılımcı toplama, test ve raporlama genellikle birkaç hafta sürer. Yapay zekâ ile dikkat tahmini ise çok daha kısa sürede tamamlanır; net takvimi ön görüşmede birlikte belirleriz.</p>
+      </details>
+      <details>
+        <summary>Sadece dijital pazarlama hizmeti alabilir miyim?</summary>
+        <p>Evet. Reklam yönetimi, SEO veya analitik hizmetlerini tek başına alabilirsiniz. Nöro-ölçümü ihtiyaç duyduğunuz noktada sonradan ekleyebilirsiniz.</p>
+      </details>
+      <details>
+        <summary>GEO nedir, SEO'dan farkı ne?</summary>
+        <p>GEO (Generative Engine Optimization), markanızın ChatGPT, Gemini, Perplexity ve Google AI Overviews gibi yapay zekâ yanıtlarında kaynak olarak geçmesini hedefler. SEO sıralamayı, GEO ise yanıtın içinde yer almayı optimize eder. İkisini birlikte yürütürüz.</p>
+      </details>
+      <details>
+        <summary>Sonuçları nasıl raporluyorsunuz?</summary>
+        <p>Canlı bir performans paneli ve aylık etki raporu paylaşırız. Nöro-ölçüm raporlarında ısı haritaları, saniye bazlı duygu eğrileri ve uygulanabilir öneri listesi yer alır.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="iletisim">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">İletişim</span>
+      <h2>Reklamınızı beynin gözünden görelim.</h2>
+      <p>Mevcut bir kreatifinizi gönderin; ücretsiz nöro-ön analizde dikkat haritasını ve ilk üç iyileştirme önerisini paylaşalım.</p>
+      <div class="contact-lines">
+        <div class="contact-line"><span class="mono">E-posta</span><span class="v"><span id="mailText">info@gionadigital.com</span><button class="copy-btn" type="button" data-copy="mailText">Kopyala</button></span></div>
+        <div class="contact-line"><span class="mono">Ofis</span><span class="v">Pendik, İstanbul · Uzaktan ve yerinde çalışma</span></div>
+      </div>
+    </div>
+    <form class="cform" id="cform" novalidate data-form data-endpoint="" data-offline="Form henüz bir e-posta servisine bağlı değil. Şimdilik bize yukarıdaki e-posta adresinden ulaşın." data-success="Teşekkürler. Talebiniz bize ulaştı, 1 iş günü içinde dönüş yapacağız.">
+      <div class="field"><label for="fName">Ad soyad</label><input id="fName" name="name" autocomplete="name" required data-label="Ad soyad"></div>
+      <div class="field"><label for="fCompany">Şirket</label><input id="fCompany" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="fEmail">E-posta</label><input id="fEmail" name="email" type="email" autocomplete="email" required data-label="E-posta"></div>
+      <div class="field"><label for="fBudget">Aylık bütçe</label>
+        <select id="fBudget" name="budget">
+          <option value="">Seçiniz</option>
+          <option>₺50.000 altı</option>
+          <option>₺50.000 – ₺150.000</option>
+          <option>₺150.000 – ₺500.000</option>
+          <option>₺500.000 üzeri</option>
+        </select>
+      </div>
+      <div class="field full"><label>İlgilendiğiniz alanlar</label>
+        <div class="checks">
+          <label><input type="checkbox" id="cPerf" name="interest" value="performans"> Performans reklamı</label>
+          <label><input type="checkbox" id="cSeo" name="interest" value="seo"> SEO &amp; GEO</label>
+          <label><input type="checkbox" id="cEye" name="interest" value="eye"> Göz izleme</label>
+          <label><input type="checkbox" id="cEeg" name="interest" value="eeg"> EEG testi</label>
+          <label><input type="checkbox" id="cPrice" name="interest" value="price"> Fiyat psikolojisi</label>
+        </div>
+      </div>
+      <div class="field full"><label for="fMsg">Projeniz</label><textarea id="fMsg" name="message" placeholder="Hedefiniz, ürününüz ve şu an en çok zorlandığınız nokta"></textarea></div>
+      <label class="consent"><input type="checkbox" id="fKvkk" required data-label="KVKK onayı"> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum; talebime dönüş yapılması için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit">Ön analiz talep et</button>
+        <span class="form-status" id="formStatus" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 Giona Digital · Dijital pazarlama &amp; nöropazarlama</span>
+    <nav class="legal-links" aria-label="Yasal">
+      <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+      <a href="acik-riza.html">Açık Rıza Metni</a>
+      <a href="cerez-politikasi.html">Çerez Politikası</a>
+      <button type="button" data-cookie-settings>Çerez tercihleri</button>
+    </nav>
+    <nav aria-label="Alt menü">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#laboratuvar">Dikkat testi</a>
+      <a href="noropazarlama.html">Rehber</a>
+      <a href="arastirmaya-katil.html">Araştırmaya katıl</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.addEventListener("giona:theme", function () { readColors(); });
+
+  /* ---------- EEG monitor ---------- */
+  var colors = {};
+  function readColors() {
+    var cs = getComputedStyle(root);
+    ["--ink", "--muted", "--line", "--cobalt", "--spike", "--amber"].forEach(function (k) { colors[k] = cs.getPropertyValue(k).trim(); });
+  }
+  readColors();
+
+  var eeg = document.getElementById("eeg"), ectx = eeg.getContext("2d");
+  var W = 0, H = 0, dpr = 1;
+  function sizeEEG() {
+    var r = eeg.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; eeg.width = W * dpr; eeg.height = H * dpr; ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  var channels = [
+    { name: "Fp1", f: [9.5, 21, 4.2], a: [0.30, 0.12, 0.22], p: 0.3 },
+    { name: "Fz",  f: [10.2, 18, 5.1], a: [0.34, 0.10, 0.18], p: 1.7 },
+    { name: "Cz",  f: [10.8, 24, 3.6], a: [0.28, 0.14, 0.20], p: 2.9 },
+    { name: "Pz",  f: [10.0, 16, 6.0], a: [0.38, 0.09, 0.16], p: 4.1 },
+    { name: "O1",  f: [11.2, 20, 4.8], a: [0.44, 0.10, 0.14], p: 5.3 },
+    { name: "O2",  f: [11.0, 22, 5.5], a: [0.42, 0.11, 0.15], p: 0.9 }
+  ];
+  function hash(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+  function noise(t) { var i = Math.floor(t), f = t - i; f = f * f * (3 - 2 * f); return hash(i) * (1 - f) + hash(i + 1) * f - 0.5; }
+  var events = [];
+  var secondsVisible = 4;
+  function stim(t) { events.push(t); if (events.length > 12) events.shift(); }
+  function sample(ch, ci, t) {
+    var v = 0;
+    for (var k = 0; k < 3; k++) v += ch.a[k] * Math.sin(2 * Math.PI * ch.f[k] * t * 0.35 + ch.p * (k + 1));
+    v += noise(t * 18 + ci * 50) * 0.5;
+    for (var e = 0; e < events.length; e++) {
+      var d = t - events[e] - 0.3; // P300 ≈ 300 ms
+      var gain = (ci === 3 || ci === 2) ? 1.6 : (ci < 2 ? 0.8 : 1.1);
+      v += gain * Math.exp(-(d * d) / 0.006) * 1.3;
+      var d2 = t - events[e] - 0.1;
+      v -= gain * 0.45 * Math.exp(-(d2 * d2) / 0.002);
+    }
+    return v;
+  }
+  var start = performance.now(), last = 0;
+  var att = 0.62, val = 0.18, load = 0.3;
+  function drawEEG(now) {
+    var t = (now - start) / 1000;
+    ectx.clearRect(0, 0, W, H);
+    var left = 44, right = W - 8, lane = H / channels.length;
+    // grid
+    ectx.strokeStyle = colors["--line"]; ectx.lineWidth = 1;
+    ectx.beginPath();
+    for (var s = 0; s <= secondsVisible; s++) {
+      var gx = left + (right - left) * (s / secondsVisible) - ((t % 1) / secondsVisible) * (right - left);
+      if (gx >= left) { ectx.moveTo(gx, 0); ectx.lineTo(gx, H); }
+    }
+    ectx.stroke();
+    // events markers
+    events.forEach(function (e) {
+      var ex = right - ((t - e) / secondsVisible) * (right - left);
+      if (ex > left && ex < right) {
+        ectx.strokeStyle = colors["--spike"]; ectx.setLineDash([3, 4]); ectx.beginPath(); ectx.moveTo(ex, 0); ectx.lineTo(ex, H); ectx.stroke(); ectx.setLineDash([]);
+      }
+    });
+    ectx.font = "500 10px JetBrains Mono, ui-monospace, monospace";
+    for (var c = 0; c < channels.length; c++) {
+      var cy = lane * c + lane / 2;
+      ectx.fillStyle = colors["--muted"]; ectx.textBaseline = "middle"; ectx.fillText(channels[c].name, 8, cy);
+      ectx.strokeStyle = c === 3 ? colors["--cobalt"] : colors["--ink"];
+      ectx.globalAlpha = c === 3 ? 1 : 0.72;
+      ectx.lineWidth = c === 3 ? 1.6 : 1.1;
+      ectx.beginPath();
+      for (var x = left; x <= right; x += 1.5) {
+        var st = t - ((right - x) / (right - left)) * secondsVisible;
+        var y = cy - sample(channels[c], c, st) * lane * 0.42;
+        if (x === left) ectx.moveTo(x, y); else ectx.lineTo(x, y);
+      }
+      ectx.stroke();
+      ectx.globalAlpha = 1;
+    }
+    // readouts
+    if (now - last > 250) {
+      last = now;
+      var recent = events.filter(function (e) { return t - e < 2.5 && t - e > 0.25; }).length;
+      var tA = Math.min(0.95, 0.55 + 0.08 * Math.sin(t * 0.7) + recent * 0.18);
+      var tV = Math.max(-0.4, Math.min(0.6, 0.15 + 0.12 * Math.sin(t * 0.43 + 1) + recent * 0.1));
+      var tL = Math.min(0.9, 0.3 + 0.1 * Math.sin(t * 0.31 + 2) + recent * 0.05);
+      att += (tA - att) * 0.5; val += (tV - val) * 0.5; load += (tL - load) * 0.5;
+      setReadouts();
+    }
+    if (!reduce) requestAnimationFrame(drawEEG);
+  }
+  function fmt(n, sign) { var s = Math.abs(n).toFixed(2).replace(".", ","); return sign ? (n >= 0 ? "+" : "−") + s : s; }
+  function setReadouts() {
+    document.getElementById("rAtt").textContent = fmt(att);
+    document.getElementById("mAtt").style.width = (att * 100).toFixed(0) + "%";
+    document.getElementById("rVal").textContent = fmt(val, true);
+    document.getElementById("mVal").style.width = ((val + 1) / 2 * 100).toFixed(0) + "%";
+    document.getElementById("rLoad").textContent = load < 0.4 ? "Düşük" : load < 0.65 ? "Orta" : "Yüksek";
+    document.getElementById("mLoad").style.width = (load * 100).toFixed(0) + "%";
+  }
+  sizeEEG();
+  if (window.ResizeObserver) new ResizeObserver(function () { sizeEEG(); if (reduce) drawEEG(performance.now()); }).observe(eeg);
+  document.getElementById("stimBtn").addEventListener("click", function () {
+    stim((performance.now() - start) / 1000);
+    if (reduce) { start -= 1500; drawEEG(performance.now()); }
+  });
+  // occasional spontaneous stimulus so the trace stays alive
+  stim(1.2);
+  if (!reduce) setInterval(function () { if (Math.random() < 0.5) stim((performance.now() - start) / 1000); }, 3800);
+  if (reduce) { start -= 2500; }
+  requestAnimationFrame(drawEEG);
+
+  /* ---------- Attention heatmap ---------- */
+  var ad = document.getElementById("ad"), heat = document.getElementById("heat"), hctx = heat.getContext("2d");
+  var off = document.createElement("canvas"), octx = off.getContext("2d");
+  var palette = (function () {
+    var c = document.createElement("canvas"); c.width = 256; c.height = 1; var x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 256, 0);
+    g.addColorStop(0.0, "#2846ff"); g.addColorStop(0.3, "#00c2a8"); g.addColorStop(0.55, "#f4e135"); g.addColorStop(0.78, "#f08a24"); g.addColorStop(1.0, "#e12b2b");
+    x.fillStyle = g; x.fillRect(0, 0, 256, 1); return x.getImageData(0, 0, 256, 1).data;
+  })();
+  var versions = {
+    a: {
+      pts: [[0.32, 0.18, 1.0, 0.16], [0.24, 0.24, 0.7, 0.12], [0.68, 0.52, 0.95, 0.17], [0.62, 0.40, 0.5, 0.1], [0.18, 0.07, 0.35, 0.08], [0.2, 0.62, 0.55, 0.1], [0.18, 0.39, 0.3, 0.1], [0.15, 0.92, 0.14, 0.07]],
+      f: ["Buton, arka plana yakın bir renkte ve küçük; sayfanın en altında kalıyor.",
+          "Fiyat, ürünün görselinden uzakta duruyor.",
+          "Başlık dar bir alana sıkışmış, okuma yolu kısa kesiliyor."]
+    },
+    b: {
+      pts: [[0.36, 0.18, 0.9, 0.16], [0.62, 0.56, 0.85, 0.16], [0.22, 0.66, 0.75, 0.11], [0.24, 0.9, 0.95, 0.13], [0.4, 0.88, 0.5, 0.1], [0.18, 0.37, 0.25, 0.08], [0.17, 0.07, 0.2, 0.07]],
+      f: ["Buton büyütüldü ve arka planla zıt bir renge alındı.",
+          "Fiyat ürünün hemen altına taşındı; ürün ve değer birlikte görülüyor.",
+          "Başlık genişletildi; okuma yolu başlıktan ürüne, oradan butona akıyor."]
+    }
+  };
+  var current = "a", heatOn = true, gazeMode = false, gazePts = [];
+  var HW = 0, HH = 0;
+  function sizeHeat() {
+    var r = ad.getBoundingClientRect();
+    HW = Math.max(1, Math.round(r.width / 2)); HH = Math.max(1, Math.round(r.height / 2));
+    off.width = HW; off.height = HH; heat.width = HW; heat.height = HH;
+    renderHeat();
+  }
+  function blob(x, y, w, rad) {
+    var g = octx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, "rgba(0,0,0," + w + ")"); g.addColorStop(1, "rgba(0,0,0,0)");
+    octx.fillStyle = g; octx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  function renderHeat() {
+    octx.clearRect(0, 0, HW, HH);
+    var pts = gazeMode ? [] : versions[current].pts;
+    pts.forEach(function (p) { blob(p[0] * HW, p[1] * HH, p[2] * 0.9, p[3] * HW * 1.25); });
+    gazePts.forEach(function (p) { blob(p[0] * HW, p[1] * HH, 0.07, 0.11 * HW); });
+    var img = octx.getImageData(0, 0, HW, HH), d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var a = d[i + 3];
+      if (a < 4) { d[i + 3] = 0; continue; }
+      var k = Math.min(255, a) * 4;
+      d[i] = palette[k]; d[i + 1] = palette[k + 1]; d[i + 2] = palette[k + 2]; d[i + 3] = Math.min(200, 40 + a * 0.75);
+    }
+    hctx.putImageData(img, 0, 0);
+  }
+  function setVersion(v) {
+    current = v; ad.className = "ad v-" + v;
+    document.getElementById("vA").setAttribute("aria-pressed", v === "a");
+    document.getElementById("vB").setAttribute("aria-pressed", v === "b");
+    var data = versions[v];
+    var ul = document.getElementById("findings"); ul.innerHTML = "";
+    data.f.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    renderHeat();
+  }
+  document.getElementById("vA").addEventListener("click", function () { setVersion("a"); });
+  document.getElementById("vB").addEventListener("click", function () { setVersion("b"); });
+  var heatBtn = document.getElementById("heatBtn"), gazeBtn = document.getElementById("gazeBtn"), hint = document.getElementById("gazeHint");
+  heatBtn.addEventListener("click", function () {
+    heatOn = !heatOn; heat.classList.toggle("off", !heatOn); heatBtn.setAttribute("aria-pressed", heatOn);
+  });
+  gazeBtn.addEventListener("click", function () {
+    gazeMode = !gazeMode; gazeBtn.setAttribute("aria-pressed", gazeMode);
+    hint.hidden = !gazeMode || gazePts.length > 0;
+    if (gazeMode && !heatOn) heatBtn.click();
+    renderHeat();
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    gazePts = []; hint.hidden = !gazeMode; renderHeat();
+  });
+  var pending = false;
+  ad.addEventListener("pointermove", function (e) {
+    if (!gazeMode) return;
+    var r = ad.getBoundingClientRect();
+    gazePts.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
+    if (gazePts.length > 500) gazePts.shift();
+    hint.hidden = true;
+    if (!pending) { pending = true; requestAnimationFrame(function () { pending = false; renderHeat(); }); }
+  });
+  if (window.ResizeObserver) new ResizeObserver(sizeHeat).observe(ad); else sizeHeat();
+  sizeHeat();
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

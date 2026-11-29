@@ -1,0 +1,34 @@
+# Giona Digital web sitesi
+
+Dijital pazarlama ve nöropazarlama ajansı Giona Digital'in statik web sitesi. Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır.
+
+## Sayfalar
+
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Ana sayfa: hizmetler, dikkat laboratuvarı, NöroLab, yöntem, SSS, iletişim |
+| `noropazarlama.html` | Nöropazarlama rehberi (kaynaklı) |
+| `arastirmaya-katil.html` | Katılımcı paneli kayıt sayfası |
+| `kvkk.html` | KVKK aydınlatma metni |
+| `acik-riza.html` | Araştırma katılımcıları için açık rıza metni |
+| `cerez-politikasi.html` | Çerez politikası |
+| `assets/site.css`, `assets/pages.css` | Ortak stiller |
+| `assets/site.js` | Tema, menü, çerez onayı, formlar |
+
+## Yayından önce / sonra doldurulacak ayarlar
+
+- **Formlar:** `index.html` ve `arastirmaya-katil.html` içindeki formların `data-endpoint=""` özelliğine form servisinin adresini yazın (ör. Formspree). Boşken form gönderim yapmaz, ziyaretçiye e-posta adresini gösterir.
+- **Google Tag Manager:** Yayından sonra `assets/site.js` içindeki `GTM_ID = ""` satırına kapsayıcı kimliğini yazın (ör. `GTM-ABC1234`). GTM yalnızca ziyaretçi çerezlere onay verirse yüklenir (Google İzin Modu v2).
+- **Alan adı:** `robots.txt` ve `sitemap.xml` `https://gionadigital.com` için hazırlandı.
+
+## Yerelde önizleme
+
+Herhangi bir statik sunucu yeterlidir, örneğin:
+
+```
+npx serve .
+```
+
+## Yasal not
+
+KVKK, açık rıza ve çerez metinleri genel bir taslaktır. Yayından önce şirket unvanı ve açık adres eklenmeli, metinler bir hukukçu tarafından kontrol edilmelidir.

@@ -99,7 +99,7 @@
   banner.className = "cookie-banner"; banner.hidden = true;
   banner.setAttribute("role", "dialog"); banner.setAttribute("aria-label", "Çerez tercihleri");
   banner.innerHTML =
-    '<div class="cb-text"><b>Çerezler</b><p>Sitenin çalışması için zorunlu çerezler kullanıyoruz. Ziyaretleri ölçmek için analitik çerezleri yalnızca onay verirseniz kullanırız. Ayrıntılar: <a href="cerez-politikasi.html">Çerez Politikası</a>, <a href="kvkk.html">KVKK Aydınlatma Metni</a>.</p></div>' +
+    '<div class="cb-text"><b>Çerezler</b><p>Sitenin çalışması için zorunlu çerezler kullanıyoruz. Ziyaretleri ölçmek için analitik çerezleri yalnızca onay verirseniz kullanırız. Ayrıntılar: <a href="/cerez-politikasi">Çerez Politikası</a>, <a href="/kvkk">KVKK Aydınlatma Metni</a>.</p></div>' +
     '<div class="cb-prefs" hidden>' +
       '<label><input type="checkbox" id="cbNecessary" checked disabled> <span><b>Zorunlu</b> · Tercihlerinizi ve temel işlevleri hatırlar</span></label>' +
       '<label><input type="checkbox" id="cbAnalytics"> <span><b>Analitik</b> · Google Analytics ile anonim ziyaret istatistikleri</span></label>' +

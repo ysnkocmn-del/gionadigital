@@ -170,3 +170,21 @@ fieldset.field legend { font-family: var(--f-mono); font-size: 0.68rem; letter-s
 
 /* Form spam tuzağı: insanlar görmez */
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* ===== Ana sayfa: hizmet özeti ===== */
+.svc-mini { list-style: none; margin: 0; padding: 0; }
+.svc-mini li { border-bottom: 1px solid var(--line); }
+.svc-mini a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+.svc-mini a::after { content: "→"; color: var(--cobalt); transition: transform .2s; }
+.svc-mini a:hover::after { transform: translateX(4px); }
+.more-row { margin-top: 28px; }
+
+/* ===== Teklif bandı ===== */
+.cta-band { background: var(--ink); color: var(--paper); }
+.cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; flex-wrap: wrap; }
+.cta-inner > div { display: grid; gap: 14px; max-width: 680px; min-width: 0; }
+.cta-inner h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.02; font-weight: 800; }
+.cta-inner p { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); font-size: 1.05rem; max-width: 56ch; }
+
+/* İletişim sayfasında başlık h1 */
+.contact h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; font-weight: 800; }

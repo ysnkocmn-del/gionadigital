@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İletişim · Giona Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Giona Digital ile iletişime geçin: teklif alın, ücretsiz nöro-ön analiz talep edin. info@gionadigital.com · Pendik, İstanbul.">
+<link rel="canonical" href="https://gionadigital.com/iletisim">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Giona Digital ana sayfa">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M6 22 H13 L16 14 L20 29 L24 9 L27 22 H34" fill="none" stroke="var(--cobalt)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span>Giona Digital<small>NÖRO + DİJİTAL</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/hizmetler">Hizmetler</a></li>
+      <li><a href="/norolab">NöroLab</a></li>
+      <li><a href="/noropazarlama">Nöropazarlama Rehberi</a></li>
+      <li><a href="/arastirmaya-katil">Araştırmaya Katıl</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Açık / koyu tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="btn btn-primary" href="/iletisim">Teklif al</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- CONTACT -->
+<section class="section contact" id="iletisim">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">İletişim</span>
+      <h1>Reklamınızı beynin gözünden görelim.</h1>
+      <p>Mevcut bir kreatifinizi gönderin; ücretsiz nöro-ön analizde dikkat haritasını ve ilk üç iyileştirme önerisini paylaşalım.</p>
+      <div class="contact-lines">
+        <div class="contact-line"><span class="mono">E-posta</span><span class="v"><span id="mailText">info@gionadigital.com</span><button class="copy-btn" type="button" data-copy="mailText">Kopyala</button></span></div>
+        <div class="contact-line"><span class="mono">Ofis</span><span class="v">Pendik, İstanbul · Uzaktan ve yerinde çalışma</span></div>
+      </div>
+    </div>
+    <form class="cform" id="cform" novalidate data-form data-endpoint="https://api.web3forms.com/submit" data-offline="Form henüz bir e-posta servisine bağlı değil. Şimdilik bize yukarıdaki e-posta adresinden ulaşın." data-success="Teşekkürler. Talebiniz bize ulaştı, 1 iş günü içinde dönüş yapacağız.">
+      <input type="hidden" name="access_key" value="2b04da6e-e26c-4321-b0de-a4da87cd448d">
+      <input type="hidden" name="subject" value="Yeni iletişim formu · gionadigital.com">
+      <input type="hidden" name="from_name" value="Giona Digital web sitesi">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label for="fName">Ad soyad</label><input id="fName" name="name" autocomplete="name" required data-label="Ad soyad"></div>
+      <div class="field"><label for="fCompany">Şirket</label><input id="fCompany" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="fEmail">E-posta</label><input id="fEmail" name="email" type="email" autocomplete="email" required data-label="E-posta"></div>
+      <div class="field"><label for="fPhone">Telefon</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></div>
+      <div class="field full"><label for="fBudget">Aylık bütçe</label>
+        <select id="fBudget" name="budget">
+          <option value="">Seçiniz</option>
+          <option>₺50.000 altı</option>
+          <option>₺50.000 – ₺150.000</option>
+          <option>₺150.000 – ₺500.000</option>
+          <option>₺500.000 üzeri</option>
+        </select>
+      </div>
+      <div class="field full"><label>İlgilendiğiniz alanlar</label>
+        <div class="checks">
+          <label><input type="checkbox" id="cPerf" name="interest" value="performans"> Performans reklamı</label>
+          <label><input type="checkbox" id="cSeo" name="interest" value="seo"> SEO &amp; GEO</label>
+          <label><input type="checkbox" id="cEye" name="interest" value="eye"> Göz izleme</label>
+          <label><input type="checkbox" id="cEeg" name="interest" value="eeg"> EEG testi</label>
+          <label><input type="checkbox" id="cPrice" name="interest" value="price"> Fiyat psikolojisi</label>
+        </div>
+      </div>
+      <div class="field full"><label for="fMsg">Projeniz</label><textarea id="fMsg" name="message" placeholder="Hedefiniz, ürününüz ve şu an en çok zorlandığınız nokta"></textarea></div>
+      <label class="consent"><input type="checkbox" id="fKvkk" name="kvkk_onayi" value="Evet" required data-label="KVKK onayı"> <span><a href="/kvkk">KVKK Aydınlatma Metni</a>’ni okudum; talebime dönüş yapılması için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit">Teklif al</button>
+        <span class="form-status" id="formStatus" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 Giona Digital · Dijital pazarlama &amp; nöropazarlama</span>
+    <nav class="legal-links" aria-label="Yasal">
+      <a href="/kvkk">KVKK Aydınlatma Metni</a>
+      <a href="/acik-riza">Açık Rıza Metni</a>
+      <a href="/cerez-politikasi">Çerez Politikası</a>
+      <button type="button" data-cookie-settings>Çerez tercihleri</button>
+    </nav>
+    <nav aria-label="Alt menü">
+      <a href="/hizmetler">Hizmetler</a>
+      <a href="/#laboratuvar">Dikkat testi</a>
+      <a href="/noropazarlama">Rehber</a>
+      <a href="/arastirmaya-katil">Araştırmaya katıl</a>
+      <a href="/iletisim">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

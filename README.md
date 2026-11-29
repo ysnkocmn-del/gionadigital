@@ -6,7 +6,10 @@ Dijital pazarlama ve nöropazarlama ajansı Giona Digital'in statik web sitesi. 
 
 | Dosya | İçerik |
 |---|---|
-| `index.html` | Ana sayfa: hizmetler, dikkat laboratuvarı, NöroLab, yöntem, SSS, iletişim |
+| `index.html` | Ana sayfa (/): özetler, dikkat laboratuvarı, SSS |
+| `hizmetler.html` | /hizmetler: tüm hizmetler ve yöntem |
+| `norolab.html` | /norolab: laboratuvar ve cihazlar |
+| `iletisim.html` | /iletisim: teklif formu |
 | `noropazarlama.html` | Nöropazarlama rehberi (kaynaklı) |
 | `arastirmaya-katil.html` | Katılımcı paneli kayıt sayfası |
 | `kvkk.html` | KVKK aydınlatma metni |

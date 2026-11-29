@@ -154,14 +154,25 @@
         status.textContent = form.dataset.offline || "Form henüz bir e-posta servisine bağlı değil. Şimdilik bize e-posta ile ulaşın.";
         return;
       }
+      var hp = form.querySelector('input[name="botcheck"]');
+      if (hp && hp.checked) { status.textContent = form.dataset.success || "Teşekkürler."; form.reset(); return; }
+      // Aynı adlı onay kutularını (ilgi alanları, kategoriler) tek satırda birleştir
+      var raw = new FormData(form), data = {};
+      raw.forEach(function (v, k) {
+        if (k === "botcheck") return;
+        data[k] = data[k] ? data[k] + ", " + v : v;
+      });
       status.textContent = "Gönderiliyor…";
-      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
+      var submitBtn = form.querySelector('[type="submit"]'); if (submitBtn) submitBtn.disabled = true;
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false }; }); })
         .then(function (r) {
+          if (submitBtn) submitBtn.disabled = false;
           if (!r.ok) throw new Error();
           status.textContent = form.dataset.success || "Teşekkürler. Talebiniz bize ulaştı.";
           form.reset();
         })
-        .catch(function () { status.textContent = "Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da e-posta ile yazın."; });
+        .catch(function () { if (submitBtn) submitBtn.disabled = false; status.textContent = "Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da e-posta ile yazın."; });
     });
   });
 })();

@@ -414,7 +414,11 @@
         <div class="contact-line"><span class="mono">Ofis</span><span class="v">Pendik, İstanbul · Uzaktan ve yerinde çalışma</span></div>
       </div>
     </div>
-    <form class="cform" id="cform" novalidate data-form data-endpoint="" data-offline="Form henüz bir e-posta servisine bağlı değil. Şimdilik bize yukarıdaki e-posta adresinden ulaşın." data-success="Teşekkürler. Talebiniz bize ulaştı, 1 iş günü içinde dönüş yapacağız.">
+    <form class="cform" id="cform" novalidate data-form data-endpoint="https://api.web3forms.com/submit" data-offline="Form henüz bir e-posta servisine bağlı değil. Şimdilik bize yukarıdaki e-posta adresinden ulaşın." data-success="Teşekkürler. Talebiniz bize ulaştı, 1 iş günü içinde dönüş yapacağız.">
+      <input type="hidden" name="access_key" value="2b04da6e-e26c-4321-b0de-a4da87cd448d">
+      <input type="hidden" name="subject" value="Yeni iletişim formu · gionadigital.com">
+      <input type="hidden" name="from_name" value="Giona Digital web sitesi">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="fName">Ad soyad</label><input id="fName" name="name" autocomplete="name" required data-label="Ad soyad"></div>
       <div class="field"><label for="fCompany">Şirket</label><input id="fCompany" name="company" autocomplete="organization"></div>
       <div class="field"><label for="fEmail">E-posta</label><input id="fEmail" name="email" type="email" autocomplete="email" required data-label="E-posta"></div>
@@ -437,7 +441,7 @@
         </div>
       </div>
       <div class="field full"><label for="fMsg">Projeniz</label><textarea id="fMsg" name="message" placeholder="Hedefiniz, ürününüz ve şu an en çok zorlandığınız nokta"></textarea></div>
-      <label class="consent"><input type="checkbox" id="fKvkk" required data-label="KVKK onayı"> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum; talebime dönüş yapılması için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
+      <label class="consent"><input type="checkbox" id="fKvkk" name="kvkk_onayi" value="Evet" required data-label="KVKK onayı"> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum; talebime dönüş yapılması için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
       <div class="form-foot">
         <button class="btn btn-primary" type="submit">Ön analiz talep et</button>
         <span class="form-status" id="formStatus" role="status"></span>

@@ -108,9 +108,13 @@
       </div>
     </div>
 
-    <form class="cform" id="panelForm" novalidate data-form data-endpoint=""
-          data-offline="Kayıt formu henüz bir servise bağlı değil. Şimdilik info@gionadigital.com adresine yazarak kaydolabilirsiniz."
+    <form class="cform" id="panelForm" novalidate data-form data-endpoint="https://api.web3forms.com/submit"
+          data-offline=""
           data-success="Kaydınız alındı. Size uygun ilk çalışmada e-posta ile davet göndereceğiz.">
+      <input type="hidden" name="access_key" value="2b04da6e-e26c-4321-b0de-a4da87cd448d">
+      <input type="hidden" name="subject" value="Yeni katılımcı kaydı · gionadigital.com">
+      <input type="hidden" name="from_name" value="Giona Digital NöroLab paneli">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="pName">Ad soyad *</label><input id="pName" name="name" autocomplete="name" required data-label="Ad soyad"></div>
       <div class="field"><label for="pEmail">E-posta *</label><input id="pEmail" name="email" type="email" autocomplete="email" required data-label="E-posta"></div>
       <div class="field"><label for="pPhone">Telefon</label><input id="pPhone" name="phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></div>
@@ -147,9 +151,9 @@
           <option>Instagram</option><option>LinkedIn</option><option>Arkadaş tavsiyesi</option><option>Üniversite duyurusu</option><option>Arama motoru</option><option>Diğer</option>
         </select>
       </div>
-      <label class="consent"><input type="checkbox" id="pAge" required data-label="18 yaşından büyüğüm"> 18 yaşından büyüğüm.</label>
-      <label class="consent"><input type="checkbox" id="pKvkk" required data-label="KVKK onayı"> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum; katılımcı paneline kaydım için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
-      <label class="consent"><input type="checkbox" id="pContact" required data-label="Davet izni"> Uygun çalışmalar için e-posta ile davet almayı kabul ediyorum.</label>
+      <label class="consent"><input type="checkbox" id="pAge" name="yas_18_ustu" value="Evet" required data-label="18 yaşından büyüğüm"> 18 yaşından büyüğüm.</label>
+      <label class="consent"><input type="checkbox" id="pKvkk" name="kvkk_onayi" value="Evet" required data-label="KVKK onayı"> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum; katılımcı paneline kaydım için kişisel verilerimin işlenmesini kabul ediyorum.</span></label>
+      <label class="consent"><input type="checkbox" id="pContact" name="davet_izni" value="Evet" required data-label="Davet izni"> Uygun çalışmalar için e-posta ile davet almayı kabul ediyorum.</label>
       <div class="form-foot">
         <button class="btn btn-primary" type="submit">Panele katıl</button>
         <span class="form-status" role="status"></span>

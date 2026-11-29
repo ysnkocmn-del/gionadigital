@@ -167,3 +167,6 @@ fieldset.field legend { font-family: var(--f-mono); font-size: 0.68rem; letter-s
 .cb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .cb-actions .btn { padding: 11px 18px; }
 @media (max-width: 520px) { .cb-actions .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* Form spam tuzağı: insanlar görmez */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
